@@ -1,6 +1,6 @@
 # Verification Notes
 
-Last source review: **2026-08-28**.
+Last source review: **2026-12-16**.
 
 This file records the evidence behind the core comparison tables. It is a source
 log, not a performance test. Product behavior can change after the review date.
@@ -49,30 +49,36 @@ network traffic, inspected every exported object, or verified marketing claims.
   does it document where processing occurs or the internal deck object
   structure, so input is now recorded as `not stated`.
 - **SyncSlide:** the official [product page](https://syncslide.com/),
-  [demo](https://syncslide.com/demo/), and
-  [privacy page](https://syncslide.com/privacy/) document supported video
-  formats, screen recording, server-side processing, PPTX/PDF/Google Slides and
-  narrated-video outputs, and editable speaker notes. The sources emphasize
-  image-faithful visuals and do not establish native-object reconstruction.
+  [demo](https://syncslide.com/demo/), and [privacy page](https://syncslide.com/privacy/) document supported video
+  formats, screen recording, PPTX/PDF/Google Slides and narrated-video outputs,
+  and editable speaker notes. The product page calls each slide "a
+  pixel-faithful capture of the source frame". The privacy page lists retention
+  of 1 day for uploaded videos and 30 days for created files.
 - **Video to Slides Chrome extension:** the official
   [Chrome Web Store listing](https://chromewebstore.google.com/detail/video-to-slides/nldgdhfmnpbmdpaobpgaplhdgojdgllh)
-  documents in-page video capture, frame comparison, PDF/image/HTML exports, and
-  the developer's no-data-collection declaration.
+  (version 2.4.0, updated 2026-12-07) now describes pressing Capture on each
+  wanted slide, PDF/image/web-page export, and an AI chat that uses the reader's
+  own Google key. The earlier no-data-collection declaration is gone: the store
+  disclosure lists personally identifiable, financial, and authentication
+  information and website content. The listing says slides, PDFs, and the key
+  stay on the computer.
 - **Video to Slides:** the official [product page](https://videotoslides.org/)
-  documents supported local formats, slide detection and review, OCR rebuilding,
-  PPTX/PDF/image export, and server-side deletion after processing ("Uploaded
-  videos are processed securely and removed after processing is completed"). It
-  now also accepts a YouTube URL and states a 500 MB / 30 minute limit.
-- **Video2Any:** the official [product page](https://video2any.com/) and
-  [pricing details](https://video2any.com/pricing-details) document local video
-  processing and PPTX/PDF/Word/Markdown/image/subtitle/audio outputs. The home
-  page no longer describes the optional local-OCR text layer, so that field now
-  rests on the pricing page and the maintainer's own knowledge rather than the
-  headline product page. The list maintainer has direct access to the implementation and
-  discloses the relationship in the README.
+  now compares two modes. Fixed-interval capture runs "locally in your browser"
+  without sign-in and exports image-based PPT, PDF, or images. AI slide detection
+  uses "online processing", takes uploads or YouTube links, and exports PDF or an
+  editable PowerPoint. The deletion statement and the 500 MB / 30 minute limit
+  recorded in the previous review are no longer on the page. Because one mode
+  converts a local video in the browser, the row moved to the first group.
+- **Video2Any:** the FAQ on the official [product page](https://video2any.com/)
+  documents extraction in the browser, the extension for videos on other sites,
+  the exports, what notes send to a server, and how the editable export differs
+  from the ordinary image one. It states that links cannot be pasted, so the
+  earlier "supported video link" input was removed. The former evidence page,
+  `/pricing-details`, returns 404 and was dropped. The list maintainer has direct
+  access to the implementation and discloses the relationship in the README.
 - **Video2PPT:** the official [product page](https://video2ppt.com/) documents
   local video, online link, and screen-recording inputs; local/no-upload
-  processing paths; PPTX/PDF/HTML and transcript outputs; and a vendor claim
+  processing paths; PPTX/PDF/HTML and DOCX transcript outputs; and a vendor claim
   that text, shapes, and layouts are editable; Google Slides has been added to
   the export list. Its official
   [privacy policy](https://video2ppt.com/privacy-policy) no longer states the
@@ -91,7 +97,7 @@ network traffic, inspected every exported object, or verified marketing claims.
   AI-generated presentation content and editable PPTX output alongside its
   direct frame-capture mode.
 - **Presentations.AI:** the official
-  [URL to PPT page](https://www.presentations.ai/url-to-ppt) documents any
+  [URL to PPT page](https://www.presentations.ai/tools/url-to-ppt) documents any
   public URL including YouTube, transcript/key-frame use, AI restructuring, and
   "native PPTX export". Exports now also include PDF, PNG/JPG per slide, and a
   share link. The converter page still does not provide a sufficiently specific
@@ -106,18 +112,20 @@ network traffic, inspected every exported object, or verified marketing claims.
   but the product does not reconcile them on the tool page, so both are retained
   in the table.
 - **SlidesPilot:** the official
-  [YouTube to PPT page](https://www.slidespilot.com/youtube-to-ppt) documents
-  transcript/audio-stream analysis, a block editor, and PPTX, Google Slides,
-  PDF, and PNG exports. The statement that source video and audio are not
-  stored, recorded in the previous review, is no longer on the page, so
-  retention is now `not stated`.
+  [YouTube to PPT page](https://www.slidespilot.com/youtube-to-ppt) documents a
+  public YouTube URL as input, an editor, and PPTX, Google Slides, PDF, and PNG
+  exports. It no longer describes transcript or audio analysis or says where
+  processing happens, so processing is now `not stated`.
 
 ## Open-source evidence
 
-- [video-slide-extractor](https://github.com/larry-xue/video-slide-extractor):
+- [video-slide-extractor](https://github.com/itsyujay/video-slide-extractor):
   repository README, source, MIT license, and GitHub repository metadata.
-- [slideextract](https://github.com/szanni/slideextract): repository README,
-  source, BSD-2-Clause license, and GitHub repository metadata.
+- The other direct slide-extraction projects: repository README, file listing,
+  license, and last push from GitHub on 2026-12-16. None was run for this review.
+- `binh234/video2slides` moved to [unmaintained.md](unmaintained.md): no push
+  since 2024-03-14.
+- Projects without a declared license were not added, whatever their activity.
 - Pipeline projects link to their official documentation or canonical source
   repositories in the README. Repository activity dates are deliberately shown
   only for direct slide-extraction projects, where maintenance status is central
@@ -131,7 +139,8 @@ network traffic, inspected every exported object, or verified marketing claims.
   path invented for this check, so it answers `200` for anything and can no
   longer support a row. The site's own description now sells an AI chatbot
   builder rather than slide extraction, and its `og:url` points at
-  `https://streamslide.net/`, which does not resolve. If a first-party
+  `https://streamslide.net/`, which does not resolve. On 2026-12-16 the path
+  returned 404. If a first-party
   video-to-slides page reappears, the tool can be re-reviewed and re-added.
 
 ## Evidence limits
