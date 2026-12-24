@@ -71,8 +71,11 @@ network traffic, inspected every exported object, or verified marketing claims.
   converts a local video in the browser, the row moved to the first group.
 - **Video2Any:** the FAQ on the official [product page](https://video2any.com/)
   documents extraction in the browser, the extension for videos on other sites,
-  the exports, what notes send to a server, and how the editable export differs
-  from the ordinary image one. It states that links cannot be pasted, so the
+  the exports, and what notes send to a server. Rechecked on 2026-12-24: of its
+  three PowerPoint exports, two are editable. The free one turns recognized words
+  into text boxes; the paid one separates text, images, icons, and shapes into
+  editable objects and uploads the selected pages. The standard one keeps one
+  image per page. It states that links cannot be pasted, so the
   earlier "supported video link" input was removed. The former evidence page,
   `/pricing-details`, returns 404 and was dropped. The list maintainer has direct
   access to the implementation and discloses the relationship in the README.

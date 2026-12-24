@@ -93,10 +93,10 @@
       "evidence": ["https://video2any.com/"],
       "input": ["local video", "screen recording", "video open in the browser via the extension"],
       "output": ["PPTX", "PDF", "images", "Word", "Markdown", "audio", "Anki cards"],
-      "processing": "browser for slide extraction; notes and transcripts send the audio and page images to a server",
-      "editability": "image-based PPTX by default; optional export puts recognized words in text boxes over the page image",
+      "processing": "browser for slide extraction; the fully editable export uploads the selected pages; notes and transcripts send the audio and page images to a server",
+      "editability": "fully editable PPTX: text, pictures, icons, and shapes as separate objects (paid); free export with editable text boxes; image-only PPTX also available",
       "affiliation": "maintainer project",
-      "last_verified": "2026-12-16"
+      "last_verified": "2026-12-24"
     },
     {
       "id": "video2ppt",
