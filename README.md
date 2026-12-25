@@ -127,6 +127,9 @@ video-to-slides products.
 
 ### OCR, transcription, and export
 
+- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) - OCR toolkit that turns
+  slide images into text with coordinates, Markdown, or JSON; its PP-OCR models
+  can run on a CPU. Apache-2.0.
 - [PptxGenJS](https://gitbrent.github.io/PptxGenJS/) - Generate PPTX files from
   JavaScript in Node or a browser.
 - [python-pptx](https://python-pptx.readthedocs.io/) - Create and update PPTX
@@ -134,12 +137,15 @@ video-to-slides products.
 - [Tesseract](https://github.com/tesseract-ocr/tesseract) and
   [Tesseract.js](https://github.com/naptha/tesseract.js) - OCR engines for
   extracting text from captured slide images.
+- [Unlimited-OCR](https://github.com/baidu/Unlimited-OCR) - Vision-language model
+  that reads many page images in one request, so a whole captured deck can be
+  parsed together; the documented setup uses an NVIDIA GPU. MIT.
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp) - Local speech-to-text
   component for transcripts or timestamped speaker notes.
 
 Pipeline links above were checked against official documentation or source
-repositories on 2026-12-16, except the OpenCV
-documentation, which refused the automated check and was last checked on
+repositories on 2026-12-16 (PaddleOCR and Unlimited-OCR on 2026-12-25), except
+the OpenCV documentation, which refused the automated check and was last checked on
 2026-07-15.
 
 ## Research and datasets
