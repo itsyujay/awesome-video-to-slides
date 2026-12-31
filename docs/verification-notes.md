@@ -22,7 +22,7 @@ log, not a performance test. Product behavior can change after the review date.
 6. Keep original-slide recovery separate from transcript/content-driven deck
    generation.
 
-`Verified` in the README means the evidence page was reachable and supported the
+`Verified` in the [comparison tables](comparison.md) means the evidence page was reachable and supported the
 listed fields. It does not mean the maintainers uploaded a test video, audited
 network traffic, inspected every exported object, or verified marketing claims.
 

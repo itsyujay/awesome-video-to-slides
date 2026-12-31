@@ -10,7 +10,7 @@ a new summary deck. The pipelines solve different problems.
 | Search or copy text from recovered slides | Recovery, then OCR | Images plus a searchable/editable text layer |
 | Add what the lecturer said to each slide | Recovery, then timestamped transcription | Slides paired with transcript excerpts or notes |
 
-See the [main comparison tables](../README.md#original-slide-recovery) before
+See the [main comparison tables](../docs/comparison.md#original-slide-recovery) before
 choosing a hosted tool.
 
 ## When recovery works well

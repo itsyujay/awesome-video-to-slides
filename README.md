@@ -20,7 +20,7 @@ output quality.
 
 ## Contents
 
-- [How to read the tables](#how-to-read-the-tables)
+- [How to read the entries](#how-to-read-the-entries)
 - [Original-slide recovery](#original-slide-recovery)
 - [AI deck generation](#ai-deck-generation)
 - [Open-source slide extraction](#open-source-slide-extraction)
@@ -28,55 +28,47 @@ output quality.
 - [Research and datasets](#research-and-datasets)
 - [Guides and evidence](#guides-and-evidence)
 
-## How to read the tables
+## How to read the entries
 
-**Processing** reports the product's documented behavior, not an independent
-privacy audit. `Not stated` is used when the official source is unclear.
-
-**Editability** describes the evidence available: an image-based slide, an OCR
-text layer over an image, separate rebuilt objects, or a newly generated deck. A vendor saying “editable
-PPTX” is not treated as proof of native PowerPoint objects.
-
-**Verified** means the linked first-party page was reachable and supported the
-row on that date. It is not a product endorsement or benchmark result.
-
-The machine-readable subset is available in
-[`data/video-tools.json`](data/video-tools.json). Verification method and source
-notes are linked under Guides and evidence.
+Entries are kept short and describe documented behavior, not test results or
+endorsements. Input, output, processing, editability evidence, and the date each
+source was last checked are in the
+[full comparison tables](https://github.com/itsyujay/awesome-video-to-slides/blob/main/docs/comparison.md)
+and in [`data/video-tools.json`](data/video-tools.json).
 
 ## Original-slide recovery
 
 Use these when the video already contains slides or mostly static shared-screen
 content and you want to recover those visuals.
 
-Rows are grouped by where the work happens — tools that can process a local
-video inside the browser first, then those that upload it or do not say —
-because that is the difference a reader cannot undo later. Within each group
-rows are alphabetical. Grouping is not a ranking: a server workflow is the
-right answer for anyone converting from a phone or a Chromebook.
+Entries are grouped by where the work happens, because that is the difference a
+reader cannot undo later, and are alphabetical within each group. Grouping is
+not a ranking: a server workflow is the right answer for anyone converting from
+a phone or a Chromebook.
 
-| Tool                                                                                                                            | Input                                                                                          | Output                                                                                                           | Processing                                                                                                                                                                                    | Editability evidence                                                                                                                                                                            | Verified   |
-| ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| [MagicSlides — Direct mode](https://www.magicslides.app/tools/video-to-ppt)                                                     | Local MP4, MOV, AVI, or WebM                                                                   | PPTX                                                                                                             | Browser for MP4, MOV, and WebM; other formats, including AVI, are processed on the vendor's server and deleted after conversion                                                               | Vendor says editable; object structure not stated                                                                                                                                               | 2026-12-16 |
-| [Video to Slides](https://videotoslides.org/)                                                                                   | Local MP4, MOV, WebM, or MKV; YouTube URL                                                      | PPTX, PDF, or images                                                                                             | Mixed: fixed-interval capture runs in the browser; AI slide detection and YouTube links are processed online                                                                                  | Image-based PPTX from interval capture; vendor describes OCR-rebuilt text and shapes in the paid editable export                                                                                | 2026-12-16 |
-| [Video to Slides — Chrome extension](https://chromewebstore.google.com/detail/video-to-slides/nldgdhfmnpbmdpaobpgaplhdgojdgllh) | Video playing in a browser tab, captured page by page on a click                               | PDF, images, or web page                                                                                         | Browser extension; listing says slides stay on the computer, and an optional AI chat sends the question and current page to Google. The store disclosure now lists data the extension handles | Image slides                                                                                                                                                                                    | 2026-12-16 |
-| [Video2Any](https://video2any.com/) **Maintainer project**                                                                      | Local video, screen recording, or a video open in the browser via the extension; no URL import | PPTX, PDF, images, HTML, notes (Word, Markdown, or PDF), mind map, transcript (TXT or SRT), audio, or Anki cards | Browser for slide extraction; the fully editable export uploads the selected pages; notes and transcripts send the audio and page images to a server                                          | Fully editable PPTX: text, pictures, icons, and shapes as separate objects, and common charts as PowerPoint charts (paid); free export with editable text boxes; image-only PPTX also available | 2026-12-25 |
-| [Video2PPT](https://video2ppt.com/)                                                                                             | Local video, online video link, or screen recording                                            | PPTX, Google Slides, PDF, HTML, or DOCX transcript                                                               | Product claims local/no-upload paths; privacy policy carves out optional online features whose content leaves the device, retained only as long as needed, so behavior is mode-dependent      | Vendor says text, shapes, and layouts are editable                                                                                                                                              | 2026-12-16 |
-| [CopySlides](https://copyslides.com/video-to-slides)                                                                            | Local MP4, MOV, AVI, MKV, or WebM                                                              | PPTX or Google Slides                                                                                            | Online workflow; paid desktop conversion is also advertised                                                                                                                                   | Vendor says text boxes and layouts are reconstructed as editable objects                                                                                                                        | 2026-12-16 |
-| [SlideStream AI](https://slidestream.ai/)                                                                                       | Not stated                                                                                     | Downloadable deck; Google Drive/share link                                                                       | Not stated                                                                                                                                                                                    | Searchable OCR text is documented; deck structure not stated                                                                                                                                    | 2026-12-16 |
-| [SyncSlide](https://syncslide.com/)                                                                                             | Local MP4, AVI, MOV, MKV, WebM, or FLV; screen recording                                       | PPTX, PDF, Google Slides, or narrated MP4                                                                        | Server; privacy page says uploaded videos are kept 1 day and created files 30 days                                                                                                            | Image-faithful visuals with editable speaker notes; native-object reconstruction is not stated                                                                                                  | 2026-12-16 |
+### Can process a local video in the browser
+
+- [MagicSlides, Direct mode](https://www.magicslides.app/tools/video-to-ppt) - Local video to PPTX; some formats go to a server.
+- [Video to Slides](https://videotoslides.org/) - Local video or YouTube link to PPTX, PDF, or images; AI detection runs online.
+- [Video to Slides, Chrome extension](https://chromewebstore.google.com/detail/video-to-slides/nldgdhfmnpbmdpaobpgaplhdgojdgllh) - Captures a video playing in a tab, page by page, to PDF or images.
+- [Video2Any](https://video2any.com/) - Local video, screen recording, or a video playing in the browser (extension) to PPTX, PDF, images, HTML, notes, mind map, transcript, or Anki cards. Slides are extracted in the browser, without uploading the video. PPTX comes with editable text boxes for free, or fully editable with separate text, pictures, shapes, and charts (paid, uploads the selected pages). Notes and transcripts use a server; no URL import. **Maintainer project.**
+- [Video2PPT](https://video2ppt.com/) - Local video, video link, or screen recording to PPTX, Google Slides, or PDF; some features run online.
+
+### Uploads the video, or does not say
+
+- [CopySlides](https://copyslides.com/video-to-slides) - Local video to PPTX or Google Slides, online.
+- [SlideStream AI](https://slidestream.ai/) - Video to a downloadable deck with searchable text.
+- [SyncSlide](https://syncslide.com/) - Local video or screen recording to PPTX, PDF, or Google Slides, on a server.
 
 ## AI deck generation
 
 Use these when you want a summary or redesigned presentation derived from a
 video. Output may omit, rewrite, or reorganize the original visual content.
+MagicSlides, listed above, also has an AI mode on the same page.
 
-| Tool                                                                         | Input                                             | Output                            | Processing                                                                                             | Editability evidence                                           | Verified   |
-| ---------------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ---------- |
-| MagicSlides — AI mode (same page, linked above)                              | Video upload; separate converter for online video | PPTX                              | Mixed; depends on input and mode                                                                       | AI-generated deck; vendor says editable PPTX                   | 2026-12-16 |
-| [Presentations.AI](https://www.presentations.ai/tools/url-to-ppt)            | Public URL, including YouTube                     | PPTX, PDF, PNG/JPG, or share link | Not stated on the converter page                                                                       | AI-generated deck; vendor says native editable PPTX            | 2026-12-16 |
-| [SlideSpeak](https://slidespeak.co/free-tools/convert-youtube-to-powerpoint) | Public YouTube URL                                | PPTX, PPT, or Google Slides       | Server; tool page says immediate removal, while general privacy policy gives uploads a 180-day default | Transcript-derived AI deck; vendor says editable               | 2026-12-16 |
-| [SlidesPilot](https://www.slidespilot.com/youtube-to-ppt)                    | Public YouTube URL                                | PPTX, Google Slides, PDF, or PNG  | Not stated on the converter page                                                                       | AI-generated deck with block editor; vendor says editable PPTX | 2026-12-16 |
+- [Presentations.AI](https://www.presentations.ai/tools/url-to-ppt) - Public URL, including YouTube, to a new deck.
+- [SlideSpeak](https://slidespeak.co/free-tools/convert-youtube-to-powerpoint) - YouTube URL to a new deck built from the transcript.
+- [SlidesPilot](https://www.slidespilot.com/youtube-to-ppt) - YouTube URL to a new deck with a block editor.
 
 ## Open-source slide extraction
 

@@ -50,9 +50,10 @@ editable; structure not stated`.
 
 ## Submission format
 
-Update both the README table and [`data/video-tools.json`](data/video-tools.json)
-for hosted tools. Keep the table cell short; put detailed source notes in
-[`docs/verification-notes.md`](docs/verification-notes.md).
+For a hosted tool, update three places: one short entry in the
+README, a row in [`docs/comparison.md`](docs/comparison.md),
+and [`data/video-tools.json`](data/video-tools.json). Put detailed source notes
+in [`docs/verification-notes.md`](docs/verification-notes.md).
 
 Suggested pull request body:
 
@@ -74,7 +75,7 @@ Suggested pull request body:
 
 - [ ] I opened the product or repository page on the verification date.
 - [ ] Every feature claim is supported by a first-party source.
-- [ ] I updated README.md and data/video-tools.json consistently.
+- [ ] I updated README.md, docs/comparison.md, and data/video-tools.json consistently.
 - [ ] I disclosed any relationship with the submitted resource.
 ```
 
@@ -91,13 +92,13 @@ relationship. Undisclosed promotional submissions may be removed.
 ## Review policy
 
 - Categories are functional, not rankings.
-- In the original-slide recovery table, rows are grouped by where processing
+- In original-slide recovery, entries are grouped by where processing
   happens: tools that can convert a local video inside the browser come before
   those that upload it or do not say. Within a group, rows are alphabetical.
   The grouping is a fact about each tool, applied to every entry including the
   maintainer's own, and it is not a ranking — a server workflow is the right
   answer for anyone converting from a phone or a Chromebook.
-- Elsewhere, table rows are alphabetical except when two modes of one product
+- Elsewhere, entries are alphabetical except when two modes of one product
   need to stay together for clarity.
 - Corrections with stronger first-party evidence take precedence over existing
   wording.
